@@ -77,36 +77,6 @@ export const allProjects = [
     status: "Completed",
   },
 
-  {
-    id: 3,
-    title: "Smart BMI & Diet Assistant",
-    platform: "Android Studio",
-    platformType: "android",
-    category: "Mobile Development",
-    type: "Health Utility Android App",
-    featured: false,
-    description:
-      "An intuitive Android mobile fitness tool developed for CINEC academic curriculum. Features accurate Body Mass Index computation with gender toggle (Male/Female), needle gauge visualization, categorized body evaluation, and automated dietary suggestions.",
-    highlights: [
-      "Interactive gender toggle with custom state selectors",
-      "Visual needle gauge and color-coded indicator arcs for weight classification",
-      "Personalized recommendations based on Underweight, Normal, and Overweight status",
-      "Clean Material CardView interface with edge-to-edge support",
-    ],
-    technologies: [
-      "Java",
-      "Android Studio",
-      "Material CardView",
-      "Custom Gauge UI",
-      "Android SDK",
-      "CINEC Project",
-    ],
-    image: "/images/project-bmi.svg",
-    github: "https://github.com/samadhi-hansika",
-    demo: "#",
-    status: "Completed",
-  },
-
   // --- VS CODE / FULL-STACK, WEB & AI PROJECTS ---
   {
     id: 4,
