@@ -383,9 +383,15 @@ export const allProjects = [
 ];
 
 const filterCategories = [
-  { label: "All Projects (13)", value: "All" },
-  { label: "Android Studio (3)", value: "Android" },
-  { label: "VS Code & Web (10)", value: "VSCode" },
+  { label: `All Projects (${allProjects.length})`, value: "All" },
+  {
+    label: `Android Studio (${allProjects.filter((project) => project.platformType === "android").length})`,
+    value: "Android",
+  },
+  {
+    label: `VS Code & Web (${allProjects.filter((project) => project.platformType === "vscode").length})`,
+    value: "VSCode",
+  },
   { label: "Full-Stack Web", value: "Full-Stack Web" },
   { label: "AI & Backend", value: "AI & Backend" },
   { label: "Frontend", value: "Frontend Development" },
