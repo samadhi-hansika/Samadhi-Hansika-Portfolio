@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Github, ArrowUpRight, GitBranch, Terminal, Star, Code2 } from "lucide-react";
+import { allProjects } from "./Projects";
 
 function GitHub() {
   return (
@@ -40,7 +41,7 @@ function GitHub() {
         {/* GitHub Stats Row */}
         <div className="github-stats-bar">
           <div className="gh-stat">
-            <span className="stat-value">13+</span>
+            <span className="stat-value">{allProjects.length}</span>
             <span className="stat-desc">Featured Projects</span>
           </div>
           <div className="gh-stat">

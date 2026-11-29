@@ -10,6 +10,14 @@ import {
   Smartphone,
   Database,
 } from "lucide-react";
+import { allProjects } from "./Projects";
+
+const androidProjectCount = allProjects.filter(
+  (project) => project.platformType === "android"
+).length;
+const vscodeProjectCount = allProjects.filter(
+  (project) => project.platformType === "vscode"
+).length;
 
 function Hero() {
   return (
@@ -73,17 +81,21 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.45 }}
         >
           <div className="hero-stat">
-            <span className="stat-number">13+</span>
+            <span className="stat-number">{allProjects.length}</span>
             <span className="stat-label">Total Projects</span>
           </div>
           <div className="hero-stat-divider"></div>
           <div className="hero-stat">
-            <span className="stat-number">03</span>
+            <span className="stat-number">
+              {String(androidProjectCount).padStart(2, "0")}
+            </span>
             <span className="stat-label">Android Studio Apps</span>
           </div>
           <div className="hero-stat-divider"></div>
           <div className="hero-stat">
-            <span className="stat-number">10</span>
+            <span className="stat-number">
+              {String(vscodeProjectCount).padStart(2, "0")}
+            </span>
             <span className="stat-label">VS Code / Web Systems</span>
           </div>
           <div className="hero-stat-divider"></div>
@@ -101,7 +113,7 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.55 }}
         >
           <a href="#projects" className="primary-button">
-            <span>Explore All 13 Projects</span>
+            <span>Explore Projects</span>
             <ArrowUpRight size={18} />
           </a>
 
@@ -110,7 +122,7 @@ function Hero() {
             <Mail size={17} />
           </a>
 
-          <a href="/cv/Samadhi_CV.pdf" download className="secondary-button">
+          <a href="/cv/Samadhi_Hansika_CV.pdf" download className="secondary-button">
             <span>Download CV</span>
             <Download size={17} />
           </a>

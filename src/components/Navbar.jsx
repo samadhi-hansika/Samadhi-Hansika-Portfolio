@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Smartphone, Code2, Sparkles, Send } from "lucide-react";
+import { allProjects } from "./Projects";
 
 const links = [
   ["About", "about"],
   ["Skills", "skills"],
-  ["Projects", "projects", "13"],
+  ["Projects", "projects", String(allProjects.length)],
   ["Education", "education"],
   ["Contact", "contact"],
 ];

@@ -79,7 +79,7 @@ export const allProjects = [
 
   // --- VS CODE / FULL-STACK, WEB & AI PROJECTS ---
   {
-    id: 4,
+    id: 3,
     title: "UrbanEats Cloud Kitchen",
     platform: "VS Code",
     platformType: "vscode",
@@ -110,7 +110,7 @@ export const allProjects = [
   },
 
   {
-    id: 5,
+    id: 4,
     title: "Zenvy E-Commerce Store",
     platform: "VS Code",
     platformType: "vscode",
@@ -140,7 +140,7 @@ export const allProjects = [
   },
 
   {
-    id: 6,
+    id: 5,
     title: "ParkLink",
     platform: "VS Code",
     platformType: "vscode",
@@ -170,7 +170,7 @@ export const allProjects = [
   },
 
   {
-    id: 7,
+    id: 6,
     title: "rich-answer-ai",
     platform: "VS Code",
     platformType: "vscode",
@@ -202,7 +202,7 @@ export const allProjects = [
   },
 
   {
-    id: 8,
+    id: 7,
     title: "KUNULINK",
     platform: "VS Code",
     platformType: "vscode",
@@ -234,7 +234,7 @@ export const allProjects = [
   },
 
   {
-    id: 9,
+    id: 8,
     title: "National E-ID System",
     platform: "VS Code",
     platformType: "vscode",
@@ -266,7 +266,7 @@ export const allProjects = [
   },
 
   {
-    id: 10,
+    id: 9,
     title: "RiceLink Traders",
     platform: "VS Code",
     platformType: "vscode",
@@ -297,7 +297,7 @@ export const allProjects = [
   },
 
   {
-    id: 11,
+    id: 10,
     title: "CodeBot Assistant",
     platform: "VS Code",
     platformType: "vscode",
@@ -326,7 +326,7 @@ export const allProjects = [
   },
 
   {
-    id: 12,
+    id: 11,
     title: "Soft-Mart Marketplace",
     platform: "VS Code",
     platformType: "vscode",
@@ -354,7 +354,7 @@ export const allProjects = [
   },
 
   {
-    id: 13,
+    id: 12,
     title: "CineMate Discovery",
     platform: "VS Code",
     platformType: "vscode",
