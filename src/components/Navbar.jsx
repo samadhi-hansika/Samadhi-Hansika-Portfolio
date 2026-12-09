@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Menu, X, Smartphone, Code2, Sparkles, Send } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, Send } from "lucide-react";
 import { allProjects } from "./Projects";
 
 const links = [
@@ -13,19 +13,48 @@ const links = [
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+
+    const handlePointerDown = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 820) setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`navbar${scrolled ? " scrolled" : ""}`}>
+    <header ref={navRef} className={`navbar${scrolled ? " scrolled" : ""}`}>
       <a className="logo" href="#home" onClick={closeMenu}>
         <div className="logo-avatar">SH</div>
         <span className="logo-text">

@@ -1,4 +1,4 @@
-﻿import { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Github,
@@ -604,13 +604,25 @@ function Projects() {
               {/* Footer */}
               <div className="project-footer">
                 <span className="project-category">{project.category}</span>
-                <button
-                  type="button"
-                  className="view-project"
-                  onClick={() => setSelectedProject(project)}
-                >
-                  Project Details <ExternalLink size={14} />
-                </button>
+                <div className="project-footer-actions">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-footer-github"
+                    aria-label={`${project.title} GitHub repository`}
+                    title="View Source on GitHub"
+                  >
+                    <Github size={16} />
+                  </a>
+                  <button
+                    type="button"
+                    className="view-project"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    Project Details <ExternalLink size={14} />
+                  </button>
+                </div>
               </div>
             </div>
           </motion.article>
@@ -688,7 +700,13 @@ function Projects() {
                   <img
                     src={selectedProject.image}
                     alt={selectedProject.title}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                   />
+                  <div className="project-image-placeholder">
+                    <span>{selectedProject.title}</span>
+                  </div>
                 </div>
 
                 <div className="modal-section">
